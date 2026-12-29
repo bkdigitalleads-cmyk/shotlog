@@ -16,7 +16,7 @@ import { addDays, dayKey, shortDate, time24, timeLabel } from './days.ts';
 import { doseLabel, effectiveMed, scheduleLabel } from './schedule.ts';
 import { siteLabel } from './sites.ts';
 import { FEELINGS, feelingLabel, levelLabel, waistUnit } from './labels.ts';
-import { changeSinceFirstShot, convertWeight, dailyWeights, fmt1, patterns, signed1, sinceShort, weeklyChange, type WeightPoint } from './insights.ts';
+import { changeSinceFirstShot, convertWaist, convertWeight, dailyWeights, fmt1, patterns, signed1, sinceShort, weeklyChange, type WeightPoint } from './insights.ts';
 
 export const REPORT_RANGES = [30, 90, 180] as const;
 export type ReportRange = (typeof REPORT_RANGES)[number];
@@ -134,7 +134,7 @@ export function buildReport(input: {
     weightChange: points.length > 1 ? points[points.length - 1].value - points[0].value : null,
     perWeek: weeklyChange(points),
     sinceFirstShot: since ? { change: since.change, fromDay: since.fromDay } : null,
-    latestWaist: latest ? `${latest.waist} ${waistUnit(latest.unit)}` : null,
+    latestWaist: latest?.waist != null ? `${convertWaist(latest.waist, latest.unit, input.unit)} ${waistUnit(input.unit)}` : null,
     feelings: counts,
     feelingTotal: feelings.length,
     byDaysSince: patterns(feelings, input.shots).buckets,
@@ -187,7 +187,6 @@ export function reportHtml(r: ReportModel, opts: { sample?: boolean } = {}): str
   const sinceHead = r.byDaysSince.map((_, i) => `<th class="num">${i === 0 ? 'Day of' : sinceShort(i)}</th>`).join('');
   const shotRows = r.shots.map((s) => `<tr><td>${e(s.date)}${s.later ? ' *' : ''}</td><td>${e(s.time)}</td><td>${e(s.med)}</td><td class="num">${e(s.dose)}</td><td>${e(s.site)}</td></tr>`);
   return `<!doctype html><html><head><meta charset="utf-8"><title>Injection log</title><style>
-  @page { margin: 16mm 14mm; }
   body { font-family: -apple-system, Helvetica, Arial, sans-serif; color: #111; font-size: 11pt; line-height: 1.35; position: relative; }
   h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 20pt; margin: 0 0 2pt; }
   h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 13pt; margin: 16pt 0 6pt; border-bottom: 1px solid #999; padding-bottom: 3pt; }

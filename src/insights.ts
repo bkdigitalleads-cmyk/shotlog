@@ -14,6 +14,12 @@ export function convertWeight(value: number, from: WeightUnit, to: WeightUnit): 
   return from === 'kg' ? value * LB_PER_KG : value / LB_PER_KG;
 }
 
+/** The waist goes with the weight's unit: inches with lb, cm with kg. Unchanged when the unit is the same. */
+export function convertWaist(value: number, from: WeightUnit, to: WeightUnit): number {
+  if (from === to) return value;
+  return round1(from === 'lb' ? value * 2.54 : value / 2.54);
+}
+
 /** One decimal, the way scales show it. */
 export function round1(v: number): number {
   return Math.round(v * 10) / 10;

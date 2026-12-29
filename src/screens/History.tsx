@@ -5,7 +5,7 @@ import { useApp } from '../state';
 import { dayKey, dayLabel, timeLabel } from '../days';
 import { doseLabel } from '../schedule';
 import { siteLabel } from '../sites';
-import { convertWeight, daysSinceShot, fmt1, sinceLabel } from '../insights';
+import { convertWaist, convertWeight, daysSinceShot, fmt1, sinceLabel } from '../insights';
 import { feelingLabel, levelLabel, waistUnit } from '../labels';
 import { gate, visibleEntries } from '../gates';
 import type { FeelingEntry, Shot, Weight } from '../model';
@@ -81,7 +81,7 @@ export default function History({
           theme={theme}
           glyph="scale"
           label={`${fmt1(convertWeight(w.value, w.unit, u))} ${u}`}
-          sub={[timeLabel(w.at), w.waist != null ? `Waist ${w.waist} ${waistUnit(w.unit)}` : null].filter(Boolean).join(' · ')}
+          sub={[timeLabel(w.at), w.waist != null ? `Waist ${convertWaist(w.waist, w.unit, u)} ${waistUnit(u)}` : null].filter(Boolean).join(' · ')}
           onPress={() => onWeight(w)}
         />
       );

@@ -467,9 +467,9 @@ test('identity: app.json and eas.json as the brief sets them, the push plugin la
   const eas = JSON.parse(readFileSync(new URL('../eas.json', import.meta.url)));
   assert.equal(app.name, 'Shot Log');
   assert.equal(app.slug, 'shotlog');
-  assert.equal(app.version, '1.0.0');
+  assert.equal(app.version, '1.0.1');
   assert.equal(app.ios.bundleIdentifier, 'com.bwk.shotlog');
-  assert.equal(app.ios.buildNumber, '3');
+  assert.equal(app.ios.buildNumber, '4');
   assert.equal(app.android.adaptiveIcon.backgroundColor, '#2F4BCB');
   assert.equal(app.owner, 'bkdeveloper123');
   assert.equal(app.extra.eas.projectId, '0cdea6c0-e329-4f94-979a-5c9d8fdffc37');
@@ -478,7 +478,7 @@ test('identity: app.json and eas.json as the brief sets them, the push plugin la
   assert.ok(app.extra.revenueCatApiKeyIos.startsWith('appl_'));
   assert.equal(app.plugins[app.plugins.length - 1], './plugins/withoutPushEntitlement');
   assert.equal(eas.submit.production.ios.ascAppId, '6834850120');
-  assert.equal(JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version, '1.0.0');
+  assert.equal(JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version, '1.0.1');
 });
 
 test('copy voice: no banned words, exclamation marks, em dashes or brand drug names in the app\'s strings', () => {

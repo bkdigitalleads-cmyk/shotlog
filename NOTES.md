@@ -2,6 +2,17 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why, and how it was checked.
 
+- 2026-12-28: 1.0.1 build 4 (branch claude/waist-margins-keyboard-trial-wait, pull request, NOT merged). Four fixes from the simulator sweep. The fixes were made and tried in the iPhone simulator on Dec 26 and 27 (scratch copies on Brian's Mac, the patches in ~/AppSim/shots) and are applied here unchanged.
+  - Waist: changing the weight unit showed the saved waist number under the new unit without converting it (34 in became 34 cm), in the edit sheet, in History and on the report. `convertWaist` (src/insights.ts) converts it wherever it is shown. Stored rows were always right, since each keeps its own unit; a waist someone re-saved from the wrong edit sheet stays wrong until retyped.
+  - Report PDF: it printed with almost no margins, because the iPhone ignores `@page` margins in the CSS. The margins (16 mm and 14 mm) are now passed to the printer for the file and for Print (src/exporting.ts), and the CSS rule is gone. Tried on a four page report and in the Print preview.
+  - Keyboard: the report name box in Settings was covered by the keyboard; the page now moves above it.
+  - Intro and upgrade screen: the wait for the App Store's answer about the free trial had no time limit. `withTrialWait` (src/trial.ts) gives up after 5 seconds and carries on as when no trial is on offer; used by Welcome.tsx and Paywall.tsx. Run in the simulator.
+  - app.json and package.json: version 1.0.0 to 1.0.1, build 3 to 4. Live is 1.0 (3).
+  - This build is to be made on Brian's Mac, not in Expo's cloud: `eas build --platform ios --local` with Xcode 26.6, from a fresh clone of this branch, then `eas submit`. When the pull request is merged after that, the merge commit message must carry `[eas skip]`, or the EAS workflow builds the same number a second time and the upload fails.
+  - The extra App Store listings for this version are entered in App Store Connect, not here (claude/keyword-review-dec28.md in the project).
+  - Noticed, not changed (from the sweep): the body drawing has a gap at the neck; on the Weight sheet a goal cannot be saved without a weight; CLAUDE.md still says the app is not in the store.
+  - Checked: npx tsc --noEmit clean; npm test passes, with tests/wiring.test.mjs new (the waist, the margins, the keyboard setting and the trial wait).
+
 - 2026-11-16: Website and notes only, no app build (app.json unchanged at 1.0.0 build 3; branch claude/shotlog-1.0.0 restarted from main after PR #3 merged). App Store Connect now lists the privacy label as Purchases (purchase history), used for App Functionality, not linked to identity, not used for tracking, because RevenueCat stores the purchase history; the site and the notes now match it.
   - docs/privacy.html: "On the App Store the app is listed as Data Not Collected." became "On the App Store the app's privacy label lists Purchases, not linked to you, because RevenueCat keeps the purchase history described above." (the Purchases section above it already describes RevenueCat's anonymous id and purchase history). Last updated: November 16, 2026.
   - store/metadata.md (App Privacy), CLAUDE.md (the privacy rule), BRIEF.md (its privacy line, with the date it changed) and the store-metadata entry of Nov 14 below: Data Not Collected replaced or annotated with the label as set.

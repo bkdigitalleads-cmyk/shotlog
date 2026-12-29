@@ -101,7 +101,7 @@ export default function SettingsScreen({ onMeds, slots = {} }: { onMeds: () => v
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <PageTitle theme={theme} title="Settings" />
-      <ScrollView contentContainerStyle={styles.page}>
+      <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.page}>
         {slots.pro}
 
         <View>

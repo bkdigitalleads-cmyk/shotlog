@@ -4,7 +4,7 @@ import { useTheme, space, tabular, type } from '../theme';
 import { useApp } from '../state';
 import { addFeeling, addWeight, deleteFeeling, deleteWeight, updateFeeling, updateWeight } from '../db';
 import { timeLabel, whenShort } from '../days';
-import { convertWeight, daysSinceShot, fmt1, latestWeight, sinceLabel } from '../insights';
+import { convertWaist, convertWeight, daysSinceShot, fmt1, latestWeight, sinceLabel } from '../insights';
 import { FEELINGS, LEVELS, feelingLabel, waistUnit } from '../labels';
 import type { Feeling, FeelingEntry, Level, Weight } from '../model';
 import { Button, Choice, Eyebrow, Field, Figure, LinkText, Tag, Tags } from '../ui/Kit';
@@ -57,7 +57,7 @@ export function WeightTray({ request, onClose }: { request: EntryRequest<Weight>
     if (!request) return;
     if (editing) {
       setValue(fmt1(convertWeight(editing.value, editing.unit, u)));
-      setWaist(editing.waist != null ? String(editing.waist) : '');
+      setWaist(editing.waist != null ? String(convertWaist(editing.waist, editing.unit, u)) : '');
       setAt(editing.at);
       setOpen(true);
     } else {
